@@ -49,6 +49,17 @@ Contraseña para todas las cuentas: `demo1234`. El login siempre pide un código
 
 ---
 
+## Despliegue en Netlify
+
+El proyecto incluye `netlify.toml` con la configuración necesaria:
+
+- **Node 24** (`NODE_VERSION = "24"` y `.nvmrc`): Angular CLI 22 exige `^22.22.3 || ^24.15.0 || >=26.0.0`; el Node por defecto de Netlify puede no cumplir el requisito y hacer fallar el build.
+- **Build**: `npm run build`.
+- **Publicación**: `dist/wu-digital/browser` (build de producción con PWA).
+- **Redirects SPA**: `/* → /index.html` (200) para que funcionen `/login`, `/registro`, `/app/...` al recargar o entrar directo.
+
+Para desplegar manualmente: `npm run build` y subir `dist/wu-digital/browser`, o conectar el repositorio a Netlify (la configuración se toma de `netlify.toml`).
+
 ## Conexión con Supabase
 
 La autenticación está conectada a **Supabase Auth** mediante `@supabase/supabase-js`:

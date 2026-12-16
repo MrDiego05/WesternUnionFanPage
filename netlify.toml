@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist/wu-digital/browser"
+
+[build.environment]
+  # Angular CLI 22 exige Node ^22.22.3 || ^24.15.0 || >=26. Evita el Node por defecto de Netlify.
+  NODE_VERSION = "24"
+
+# Fallback SPA para rutas de Angular (/login, /registro, /app/...).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

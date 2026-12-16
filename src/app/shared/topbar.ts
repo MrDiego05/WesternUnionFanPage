@@ -28,7 +28,7 @@ import { AppNotification } from '../core/models';
           >
             <span class="material-symbols-rounded">notifications</span>
             @if (unread() > 0) {
-              <span class="unread">{{ unread() }}</span>
+              <span class="unread-badge">{{ unread() }}</span>
             }
           </button>
           @if (open()) {
@@ -86,7 +86,7 @@ import { AppNotification } from '../core/models';
     .notif-wrap {
       position: relative;
     }
-    .unread {
+    .unread-badge {
       position: absolute;
       top: 4px;
       right: 3px;
